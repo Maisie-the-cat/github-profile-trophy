@@ -91,7 +91,6 @@ export class GithubApiService extends GithubRepository {
 
   private handleError(responseErrors: GithubError[]): ServiceError {
     const errors = responseErrors ?? [];
-
     const isRateLimitExceeded = errors.some((error) =>
       error.type.includes(EServiceKindError.RATE_LIMIT) ||
       error.message.includes("rate limit")
